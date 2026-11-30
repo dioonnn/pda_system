@@ -21,7 +21,9 @@ def initialize_db():
         gluten_free INTEGER 
             CHECK  (gluten_free IN (0, 1)),
         lactose_free INTEGER
-            CHECK (lactose_free IN (0, 1))
+            CHECK (lactose_free IN (0, 1)),
+        availability TEXT NOT NULL
+            CHECK (availability IN ('high', 'low', 'unavailable'))
         )
         """)
     
