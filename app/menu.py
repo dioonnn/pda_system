@@ -34,7 +34,7 @@ def add_food():
         """
 
         while True:
-            name = input("Name: ").strip()
+            name = input("Name: ").strip().lower()
             if name.replace(" ", "").isalpha():
                 break
             else:
@@ -103,7 +103,30 @@ def add_food():
     
 
 def remove_food():
-    pass
+    """
+    
+    """
+    
+    con, cur = get_connection()
+    while True:
+        food = input("Type the food you want to remove from the menu: \n").strip().lower()
+        
+        
+        
+        cur.execute("SELECT id FROM menu where name = ?", (food,))
+        result = cur.fetchone()
+        if result is None:
+            print("Food not found\n\n")
+        else:
+            cur.execute("DELETE FROM menu WHERE id = ?", result)
+            con.commit()
+            con.close()
+
+            print(f"{food.capitalize()} was deleted successfully!")
+            break
+
+        
+
 
 def update_food():
     pass
