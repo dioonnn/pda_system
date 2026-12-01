@@ -1,11 +1,37 @@
-from database import get_connection
+from app.database import get_connection
 
 
 def add_food():
+    """
+    Adds a new food item in the menu
+    Prompts user for input and inserts into database
+    """
+    def yes_no_input(question: str):
+        """
+        Converts yes and no question to 1 and 0
+        param: takes a str yes or no
 
-    #helper function for getting all the inputs
+        returns 1 for yes and 0 for no
+        
+        """
+        while True:
+
+            answer = input(question).strip().lower()
+            if answer in ["yes", "no"]:
+                return 1 if answer == "yes" else  0
+            else:
+                print("Please answer in with: 'yes' or 'no ")
+
+
+        
+
+
     def get_inputs():
+        """
+        Helper function that is used to handle all the inputs correctly
 
+        Returrns a tuple with the information about the food
+        """
 
         while True:
             name = input("Name: ").strip()
@@ -44,28 +70,36 @@ def add_food():
             special_diet = input("Choose one:\n1. vegan\n2. vegeterian\n3. keto\n4. carnivore\n5. none of the above\n\nCHOOSE A NUMBER BETWEEN 1 AND 5: ")
             if special_diet in ("1", "2", "3", "4", "5"):
                 special_diet = special_diet_list[int(special_diet) - 1]
-                break
-
-        while True: 
-            gluten_free = input("gluten free? (yes/no) ").strip().lower()
-            if gluten_free in ["yes", "no"]:
-                break
-            else:
-                print("invalid input\n->Write yes or no")
+                if special_diet == "": special_diet = None
+                    
 
 
-        while True:
-            lactose_free = input("lactose free? (yes/no) ").strip().lower()
-            if lactose_free in ["yes", "no"]:
                 break
-            else:
-                print("invalid input\n->Write yes or no")
+
+        gluten_free = yes_no_input("gluten free? (yes/no)\n")
+
+
+        lactose_free = yes_no_input("lactose_free? (yes/no)\n")
 
         availability = "high"
 
         return name, price, category, special_diet, gluten_free, lactose_free, availability
-    inputs = get_inputs()
-    print(inputs)    
+
+
+    values = get_inputs()
+
+    con, cur = get_connection()
+
+    cur.execute("""
+    INSERT INTO menu (name, price, category, special_diet, gluten_free, lactose_free, availability)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+    """,values )
+
+
+    con.commit()
+    con.close()
+    
+    print(f"{values[0]} added to the menu successfully!")
     
 
 def remove_food():
