@@ -1,11 +1,12 @@
 from app.database import get_connection
 
+def get_food_by_name(question: str, cur):
+    name = input(question).strip().lower()
+    cur.execute("SELECT id FROM menu where name = ?", (name,))
+    result = cur.fetchone()
 
-def add_food():
-    """
-    Adds a new food item in the menu
-    Prompts user for input and inserts into database
-    """
+    return  result, name
+
     def yes_no_input(question: str):
         """
         Converts yes and no question to 1 and 0
@@ -21,6 +22,14 @@ def add_food():
                 return 1 if answer == "yes" else  0
             else:
                 print("Please answer in with: 'yes' or 'no ")
+
+
+def add_food():
+    """
+    Adds a new food item in the menu
+    Prompts user for input and inserts into database
+    """
+
 
 
         
@@ -109,27 +118,66 @@ def remove_food():
     
     con, cur = get_connection()
     while True:
-        food = input("Type the food you want to remove from the menu: \n").strip().lower()
-        
-        
-        
-        cur.execute("SELECT id FROM menu where name = ?", (food,))
-        result = cur.fetchone()
-        if result is None:
+        id, name = get_food_by_name("type the name of the food you want to delete: ", cur)
+        if id is None:
             print("Food not found\n\n")
         else:
-            cur.execute("DELETE FROM menu WHERE id = ?", result)
+            cur.execute("DELETE FROM menu WHERE id = ?", id)
             con.commit()
             con.close()
 
-            print(f"{food.capitalize()} was deleted successfully!")
+            print(f"{name.capitalize()} was deleted successfully!")
             break
 
         
 
 
 def update_food():
-    pass
+    con, cur = get_connection()
+    while True:
+
+        id, name = get_food_by_name("type the name of the food you want to update: ")
+        if id is None:
+            print("Food not found.")
+        else:
+            while True:
+                answer = input("""
+                choose what you want to change: pick 1-8\n
+                1. name\n
+                2. price\n
+                3. category\n
+                4. special diet\n
+                5. gluten free\n
+                6. lactose free\n
+                7. availability\n
+                8. exit edit\n
+                
+                """)
+
+                menu_columns = [
+                    "name",
+                    "price",
+                    "category",
+                    "special_diet",
+                    "gluten_free",
+                    "lactose_free",
+                    "availability",
+                ]
+                try: 
+                    answer = int(answer)
+                except ValueError:
+                    print("number must be whole")
+                else:
+                    if answer in range(1, 9):
+                        if answer == 8:
+                            break
+                        else:
+                            column_to_change = menu_columns[answer - 1]
+                            #need to validate the inputs for the columns to update, also the get_inputs() 
+                            #inside the add_food needs refactoring
+                            #meaning make it global so it can be used from update_food() too
+            
+
 
 def search_by():
     pass
