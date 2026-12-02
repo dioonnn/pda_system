@@ -233,8 +233,69 @@ def update_food():
             con.close()
             break
 
-def search_by():
-    pass
+def filtered_search():
+    con, cur = get_connection()
+    columns = [
+        "name",
+        "price",
+        "category",
+        "special_diet",
+        "gluten_free",
+        "lactose_free",
+        "availability",
+    ]
+
+    while True:
+        answer = input("""choose the filter to search by:\n 
+        1. name\n 
+        2. price\n
+        3. category\n
+        4. special_diet\n 
+        5. gluten free\n 
+        6. lactose free\n 
+        7. availability\n 
+        8. exit search\n-->""")
+
+        try: 
+            number = int(answer)
+        except ValueError:
+            print("please type in a number")
+        else:
+            if number in range(1, 9):
+                if number == 8:
+                    break
+                else:
+                    column = columns[number - 1]
+
+                    validators = {
+                        "name": validate_name,
+                        "price": lambda:(validate_price(), validate_price()),
+                        "category": validate_category,
+                        "special_diet": validate_special_diet,
+                        "gluten_free": lambda: 1,
+                        "lactose_free": lambda: 1,
+                        "availability": validate_availability
+                    }
+
+                    
+                    if column == "price":
+                        price_range = validators['price']()
+                        cur.execute(f"SELECT * FROM menu WHERE price BETWEEN ? AND ?", price_range)
+                    else:
+                        search_term = validators[column]()
+                        cur.execute(f" SELECT * FROM menu WHERE {column} = ?", (search_term,))
+                    
+                    results = cur.fetchall()
+
+                    for row in results:
+                        print(f'Name: {row[1]}, Price: {row[2]}, Category: {row[3]}')
+
+
+            else:
+                print("number should be between 1-8")
+        
+
+    
 
 if __name__ == "__main__":
     add_food()
