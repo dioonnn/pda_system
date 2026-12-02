@@ -7,21 +7,105 @@ def get_food_by_name(question: str, cur):
 
     return  result, name
 
-    def yes_no_input(question: str):
-        """
-        Converts yes and no question to 1 and 0
-        param: takes a str yes or no
+def yes_no_input(question: str):
+    """
+    Converts yes and no question to 1 and 0
+    param: takes a str yes or no
 
-        returns 1 for yes and 0 for no
+    returns 1 for yes and 0 for no
         
-        """
-        while True:
+    """
+    while True:
 
-            answer = input(question).strip().lower()
-            if answer in ["yes", "no"]:
-                return 1 if answer == "yes" else  0
+        answer = input(question).strip().lower()
+        if answer in ["yes", "no"]:
+            return 1 if answer == "yes" else  0
+        else:
+            print("Please answer in with: 'yes' or 'no ")
+
+
+def validate_name():
+        while True:
+            name = input("Name: ").strip().lower()
+            if name.replace(" ", "").isalpha():
+                break
             else:
-                print("Please answer in with: 'yes' or 'no ")
+                print("the name should contain only letters")
+        return name
+
+def validate_price():
+    while True:
+        price = input("Price: ").strip()
+        try:
+            price = round(float(price), 2)
+            if price < 0:
+                raise ValueError("Price cannot be negative.")
+            break
+        except ValueError:
+            print("Price should consist of numbers")
+    return price
+
+
+def validate_category():
+    while True: 
+        category = input("1: food\n2: drink\n\nchoose 1 or 2: ")
+        if category in ("1", "2"):
+            if category == "1":
+                category = "food"
+            else:
+                category = "drinks"
+
+            break
+        
+        else:
+            print("choose between 1 OR 2\n\n")
+    return category
+
+def validate_special_diet():
+    special_diet_list = ["vegan", "vegeterian", "keto", "carnivore", ""]
+    while True:
+        special_diet = input("Choose one:\n1. vegan\n2. vegeterian\n3. keto\n4. carnivore\n5. none of the above\n\nCHOOSE A NUMBER BETWEEN 1 AND 5: ")
+        if special_diet in ("1", "2", "3", "4", "5"):
+            special_diet = special_diet_list[int(special_diet) - 1]
+            if special_diet == "": special_diet = None
+
+            break
+    return special_diet
+
+def validate_gluten_free():
+    gluten_free = yes_no_input("gluten free? (yes/no)\n")
+    return gluten_free
+    
+def validate_lactose_free():
+    lactose_free = yes_no_input("lactose_free? (yes/no)\n")
+    return lactose_free
+
+def validate_availability():
+    val_lst = ["high", "low", "unavailable"]
+    while True:
+        print("""
+            1. high\n
+            2. low\n
+            3. unavailable\n
+        """)
+
+        availability = input("Choose between 1-3: ")
+        try:
+            availability = int(availability)
+        except ValueError:
+            print("choose between a whole number")
+        else:
+            if availability in range(1,4):
+                availability = val_lst[availability - 1]
+                break
+            else:
+                print("choose between 1-3")
+
+    return availability
+
+
+
+
 
 
 def add_food():
@@ -29,7 +113,6 @@ def add_food():
     Adds a new food item in the menu
     Prompts user for input and inserts into database
     """
-
 
 
         
@@ -42,55 +125,14 @@ def add_food():
         Returrns a tuple with the information about the food
         """
 
-        while True:
-            name = input("Name: ").strip().lower()
-            if name.replace(" ", "").isalpha():
-                break
-            else:
-                print("the name should contain only letters")
+        name = validate_name()
+        price = validate_price()
+        category = validate_category()
+        special_diet = validate_special_diet()
+        gluten_free = validate_gluten_free()
+        lactose_free = validate_lactose_free()
+        availability = validate_availability()
 
-        while True:
-            price = input("Price: ").strip()
-            try:
-                price = round(float(price), 2)
-                if price < 0:
-                    raise ValueError("Price cannot be negative.")
-                break
-            except ValueError:
-                print("Price should consist of numbers")
-            
-        
-        while True: 
-            category = input("1: food\n2: drink\n\nchoose 1 or 2: ")
-            if category in ("1", "2"):
-                if category == "1":
-                    category = "food"
-                else:
-                    category = "drinks"
-
-                break
-            
-            else:
-                print("choose between 1 OR 2\n\n")
-
-
-        special_diet_list = ["vegan", "vegeterian", "keto", "carnivore", ""]
-        while True:
-            special_diet = input("Choose one:\n1. vegan\n2. vegeterian\n3. keto\n4. carnivore\n5. none of the above\n\nCHOOSE A NUMBER BETWEEN 1 AND 5: ")
-            if special_diet in ("1", "2", "3", "4", "5"):
-                special_diet = special_diet_list[int(special_diet) - 1]
-                if special_diet == "": special_diet = None
-                    
-
-
-                break
-
-        gluten_free = yes_no_input("gluten free? (yes/no)\n")
-
-
-        lactose_free = yes_no_input("lactose_free? (yes/no)\n")
-
-        availability = "high"
 
         return name, price, category, special_diet, gluten_free, lactose_free, availability
 
@@ -134,9 +176,29 @@ def remove_food():
 
 def update_food():
     con, cur = get_connection()
+    validators = {
+        "name": validate_name,
+        "price": validate_price,
+        "category": validate_category,
+        "special_diet": validate_special_diet,
+        "gluten_free": validate_gluten_free,
+        "lactose_free": validate_lactose_free,
+        "availability": validate_availability
+    }   
+
+    menu_columns = [
+            "name",
+            "price",
+            "category",
+            "special_diet",
+            "gluten_free",
+            "lactose_free",
+            "availability",
+        ]
+
     while True:
 
-        id, name = get_food_by_name("type the name of the food you want to update: ")
+        id, name = get_food_by_name("type the name of the food you want to update: ", cur)
         if id is None:
             print("Food not found.")
         else:
@@ -154,15 +216,7 @@ def update_food():
                 
                 """)
 
-                menu_columns = [
-                    "name",
-                    "price",
-                    "category",
-                    "special_diet",
-                    "gluten_free",
-                    "lactose_free",
-                    "availability",
-                ]
+
                 try: 
                     answer = int(answer)
                 except ValueError:
@@ -173,11 +227,11 @@ def update_food():
                             break
                         else:
                             column_to_change = menu_columns[answer - 1]
-                            #need to validate the inputs for the columns to update, also the get_inputs() 
-                            #inside the add_food needs refactoring
-                            #meaning make it global so it can be used from update_food() too
-            
-
+                            new_value = validators[column_to_change]()
+                            con.execute(f"UPDATE menu SET {column_to_change} = ? WHERE id = ?", (new_value, id[0]))
+            con.commit()
+            con.close()
+            break
 
 def search_by():
     pass
