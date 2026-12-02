@@ -1,5 +1,7 @@
 from app.database import get_connection
 
+from csv import *
+
 def get_food_by_name(question: str, cur):
     name = input(question).strip().lower()
     cur.execute("SELECT id FROM menu where name = ?", (name,))
@@ -151,7 +153,56 @@ def add_food():
     con.close()
     
     print(f"{values[0]} added to the menu successfully!")
+
+def import_from_csv():
+    with open("tests/test_ingredients.csv", newline='') as csvfile:
+        extract_dict = {}
+        reader = DictReader(csvfile)
+        for row in reader:
+            extract_dict[row["name"]] = {
+                "price" : row["price"],
+                "category" : row["category"],
+                "special_diet" : row["special_diet"],
+                "gluten_free" : row["gluten_free"],
+                "lactose_free": row["lactose_free"],
+                "availability": row["availability"],
+                "ingredients": tuple(row["ingredients"].split("|"))
+
+            }
     
+    con, cur = get_connection()
+
+    for food, details in extract_dict.items():
+        cur.execute("""
+            INSERT INTO menu (name, price, category, special_diet, gluten_free, lactose_free, availability)
+            VALUES (?, ?, ?, ?, ? ,?, ?)
+        """, (food, details["price"], details["category"], details["special_diet"] if details["special_diet"] else None, details["gluten_free"], details["lactose_free"], details["availability"],))
+
+        cur.execute("SELECT id from menu WHERE name = ?", (food,))
+        food_id = cur.fetchone()[0]
+
+        ingredients = details['ingredients']
+        for ingr in ingredients:
+            cur.execute("""
+                INSERT OR IGNORE INTO ingredients (name)
+                VALUES (?)
+            """, (ingr,))
+
+            cur.execute("SELECT id FROM ingredients WHERE name = ?", (ingr,))
+            ingr_id = cur.fetchone()[0]
+
+            cur.execute("""
+                INSERT INTO food_ingredients (food_id, ingredient_id)
+                VALUES (?, ?)
+            """, (food_id, ingr_id,))
+    
+    con.commit()
+    con.close()
+
+
+            
+
+
 
 def remove_food():
     """
