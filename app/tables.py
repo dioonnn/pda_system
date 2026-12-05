@@ -37,15 +37,13 @@ class Table:
             self.order[id] -= quantity
 
 
-    ### first we implement the make order function and then we can make edit_order###
-
 
 
 
 
 
                 
-class menuItems:
+class MenuItems:
     def __init__(self ,id, name, price, category, special_diet, gluten_free, lactose_free, availability, ingredients):
         self.id = id
         self.name = name
@@ -56,3 +54,6 @@ class menuItems:
         self.lactose_free = lactose_free
         self.availability = availability
         self.ingredients = ingredients
+
+    def __repr__(self):
+        return f"{self.name} - {self.price} \n--> {self.ingredients}\n\n"
