@@ -44,11 +44,13 @@ class Table:
 
                 
 class MenuItems:
-    def __init__(self ,id, name, price, category, special_diet, gluten_free, lactose_free, availability, ingredients):
+    def __init__(self ,id, name, price, category, cuisine, course, special_diet, gluten_free, lactose_free, availability, ingredients):
         self.id = id
         self.name = name
         self.price = price
         self.category = category
+        self.cuisine = cuisine
+        self.course = course
         self.special_diet = special_diet
         self.gluten_free = gluten_free
         self.lactose_free = lactose_free
@@ -56,4 +58,4 @@ class MenuItems:
         self.ingredients = ingredients
 
     def __repr__(self):
-        return f"{self.name} - {self.price} \n--> {self.ingredients}\n\n"
+        return f"{self.name} - {self.course}--{self.cuisine}  {self.price} \n--> {self.ingredients}\n\n"

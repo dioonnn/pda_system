@@ -105,8 +105,31 @@ def validate_availability():
 
     return availability
 
+def validate_course():
+    while True:
+        answer = input("1. appetizer\n2. main\n3. dessert\n choose between 1-3")
+        try:
+            number = int(answer)
+        except ValueError:
+            print("answer should be a whole number")
+        else:
+            if number in range(1, 4):
+                if number == 1:
+                    return "appetizer"
+                elif number == 2:
+                    return "main"
+                else:
+                    return "dessert"
+            else:
+                print("number should be between 1-3")
 
-
+def validate_cuisine():
+    while True:
+        cuisine = input("please type the cuisine of the dish")
+        if cuisine.replace(" ", "").isalpha():
+            return cuisine
+        else:
+            print("please dont include numbers")
 
 
 
@@ -135,8 +158,14 @@ def add_food():
         lactose_free = validate_lactose_free()
         availability = validate_availability()
 
+        course = None
+        cuisine = None
+        if category == "food":
+            course = validate_course()
+            cuisine = validate_cuisine()
 
-        return name, price, category, special_diet, gluten_free, lactose_free, availability
+
+        return name, price, category, cuisine, course,  special_diet, gluten_free, lactose_free, availability
 
 
     values = get_inputs()
@@ -144,8 +173,8 @@ def add_food():
     con, cur = get_connection()
 
     cur.execute("""
-    INSERT INTO menu (name, price, category, special_diet, gluten_free, lactose_free, availability)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO menu (name, price, category, cuisine, course, special_diet, gluten_free, lactose_free, availability)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     """,values )
 
 
@@ -162,6 +191,8 @@ def import_from_csv():
             extract_dict[row["name"]] = {
                 "price" : row["price"],
                 "category" : row["category"],
+                "cuisine" : row["cuisine"],
+                "course" : row["course"],
                 "special_diet" : row["special_diet"],
                 "gluten_free" : row["gluten_free"],
                 "lactose_free": row["lactose_free"],
@@ -174,9 +205,9 @@ def import_from_csv():
 
     for food, details in extract_dict.items():
         cur.execute("""
-            INSERT INTO menu (name, price, category, special_diet, gluten_free, lactose_free, availability)
-            VALUES (?, ?, ?, ?, ? ,?, ?)
-        """, (food, details["price"], details["category"], details["special_diet"] if details["special_diet"] else None, details["gluten_free"], details["lactose_free"], details["availability"],))
+            INSERT INTO menu (name, price, category, cuisine, course, special_diet, gluten_free, lactose_free, availability)
+            VALUES (?, ?, ?, ?, ? ,?, ?, ?, ?)
+        """, (food, details["price"], details["category"], details["cuisine"] or None, details["course"] or None, details["special_diet"] if details["special_diet"] else None, details["gluten_free"], details["lactose_free"], details["availability"],))
 
         cur.execute("SELECT id from menu WHERE name = ?", (food,))
         food_id = cur.fetchone()[0]
@@ -231,6 +262,8 @@ def update_food():
         "name": validate_name,
         "price": validate_price,
         "category": validate_category,
+        "cuisine": validate_cuisine,
+        "course": validate_course,
         "special_diet": validate_special_diet,
         "gluten_free": validate_gluten_free,
         "lactose_free": validate_lactose_free,
@@ -241,6 +274,8 @@ def update_food():
             "name",
             "price",
             "category",
+            "cuisine",
+            "course",
             "special_diet",
             "gluten_free",
             "lactose_free",
@@ -255,15 +290,17 @@ def update_food():
         else:
             while True:
                 answer = input("""
-                choose what you want to change: pick 1-8\n
+                choose what you want to change: pick 1-10\n
                 1. name\n
                 2. price\n
                 3. category\n
-                4. special diet\n
-                5. gluten free\n
-                6. lactose free\n
-                7. availability\n
-                8. exit edit\n
+                4. cuisine\n
+                5. course\n
+                6. special diet\n
+                7. gluten free\n
+                8. lactose free\n
+                9. availability\n
+                10. exit edit\n
                 
                 """)
 
@@ -273,8 +310,8 @@ def update_food():
                 except ValueError:
                     print("number must be whole")
                 else:
-                    if answer in range(1, 9):
-                        if answer == 8:
+                    if answer in range(1, 11):
+                        if answer == 10:
                             break
                         else:
                             column_to_change = menu_columns[answer - 1]
@@ -290,6 +327,8 @@ def filtered_search():
         "name",
         "price",
         "category",
+        "cuisine",
+        "course",
         "special_diet",
         "gluten_free",
         "lactose_free",
@@ -301,19 +340,21 @@ def filtered_search():
         1. name\n 
         2. price\n
         3. category\n
-        4. special_diet\n 
-        5. gluten free\n 
-        6. lactose free\n 
-        7. availability\n 
-        8. exit search\n-->""")
+        4. cuisine\n
+        5. course\n
+        6. special_diet\n 
+        7. gluten free\n 
+        8. lactose free\n 
+        9. availability\n 
+        10. exit search\n-->""")
 
         try: 
             number = int(answer)
         except ValueError:
             print("please type in a number")
         else:
-            if number in range(1, 9):
-                if number == 8:
+            if number in range(1, 11):
+                if number == 10:
                     break
                 else:
                     column = columns[number - 1]
@@ -322,6 +363,8 @@ def filtered_search():
                         "name": validate_name,
                         "price": lambda:(validate_price(), validate_price()),
                         "category": validate_category,
+                        "cuisine" : validate_cuisine,
+                        "course" : validate_course,
                         "special_diet": validate_special_diet,
                         "gluten_free": lambda: 1,
                         "lactose_free": lambda: 1,
@@ -343,7 +386,7 @@ def filtered_search():
 
 
             else:
-                print("number should be between 1-8")
+                print("number should be between 1-10")
         
 
     
