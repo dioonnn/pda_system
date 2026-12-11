@@ -2,19 +2,33 @@ from app.database import get_connection
 
 from csv import *
 
-def get_food_by_name(question: str, cur):
+def get_food_by_name(question: str, cur) -> tuple:
+    """Ask the user for a food name and look it up in the menu table.
+
+    Prompts with `input()`, so it blocks until the user answers.
+
+    Args:
+        question: the prompt shown to the user.
+        cur: an open cursor on the restaurant db.
+
+    Returns:
+        (result, name): result is the row `(id,)` if found, or None if the
+        food doesn't exist. name is the cleaned input (stripped, lowercase).
+    """
+
     name = input(question).strip().lower()
     cur.execute("SELECT id FROM menu where name = ?", (name,))
     result = cur.fetchone()
 
     return  result, name
 
-def yes_no_input(question: str):
-    """
-    Converts yes and no question to 1 and 0
-    param: takes a str yes or no
+def yes_no_input(question: str) -> int:
+    """Converts yes and no question to 1 and 0
+    Args: 
+        question: takes a str yes or no
 
-    returns 1 for yes and 0 for no
+    Returns:
+         1 for yes and 0 for no
         
     """
     while True:
@@ -26,29 +40,52 @@ def yes_no_input(question: str):
             print("Please answer in with: 'yes' or 'no ")
 
 
-def validate_name():
-        while True:
-            name = input("Name: ").strip().lower()
-            if name.replace(" ", "").isalpha():
-                break
-            else:
-                print("the name should contain only letters")
-        return name
+def validate_name() -> str:
+    """Ask for a food name until it contains only letters and spaces.
 
-def validate_price():
+    Prompts with `input()` and repeats until the input is valid.
+
+    Returns:
+        The cleaned name (stripped, lowercase).
+    """       
+    while True:
+        name = input("Name: ").strip().lower()
+        if name.replace(" ", "").isalpha():
+            break
+        else:
+            print("the name should contain only letters")
+    return name
+
+def validate_price() -> float:
+    """Ask for a price until it is a non-negative number.
+
+    Prompts with `input()` and repeats until the input is valid.
+
+    Returns:
+        The price rounded to 2 decimals.
+    """
     while True:
         price = input("Price: ").strip()
         try:
             price = round(float(price), 2)
-            if price < 0:
-                raise ValueError("Price cannot be negative.")
-            break
         except ValueError:
             print("Price should consist of numbers")
+        else:
+            if price <= 0:
+                print("price should be a positive number")
+            else:
+                break
     return price
 
 
-def validate_category():
+def validate_category()-> str:
+    """Ask the user to pick food or drinks until the choice is valid.
+
+    Prompts with `input()` and repeats until the user enters 1 or 2.
+
+    Returns:
+        'food' if the user chose 1, 'drinks' if they chose 2.
+    """
     while True: 
         category = input("1: food\n2: drink\n\nchoose 1 or 2: ")
         if category in ("1", "2"):
@@ -63,7 +100,16 @@ def validate_category():
             print("choose between 1 OR 2\n\n")
     return category
 
-def validate_special_diet():
+def validate_special_diet() -> str | None:
+    """Ask the user to pick a special diet until the choice is valid.
+
+    Prompts with `input()` and repeats until the user enters a number from 1 to 5.
+
+    Returns:
+        'vegan', 'vegeterian', 'keto' or 'carnivore' (spelled as in the db),
+        or None if the user chose "none of the above".
+    """
+    
     special_diet_list = ["vegan", "vegeterian", "keto", "carnivore", ""]
     while True:
         special_diet = input("Choose one:\n1. vegan\n2. vegeterian\n3. keto\n4. carnivore\n5. none of the above\n\nCHOOSE A NUMBER BETWEEN 1 AND 5: ")
@@ -74,15 +120,34 @@ def validate_special_diet():
             break
     return special_diet
 
-def validate_gluten_free():
+def validate_gluten_free() -> int:
+    """Ask whether the food is gluten free.
+
+    Returns:
+        1 if yes, 0 if no (assuming `yes_no_input` returns 1/0, to match the db).
+    """
+
     gluten_free = yes_no_input("gluten free? (yes/no)\n")
     return gluten_free
     
-def validate_lactose_free():
+def validate_lactose_free() -> int:
+    """Ask whether the food is lactose free.
+
+    Returns:
+        1 if yes, 0 if no.
+    """
     lactose_free = yes_no_input("lactose_free? (yes/no)\n")
     return lactose_free
 
-def validate_availability():
+def validate_availability() -> str:
+    """Ask the user to pick an availability level until the choice is valid.
+
+    Prompts with `input()` and repeats until the user enters 1, 2 or 3.
+
+    Returns:
+        'high', 'low' or 'unavailable', as the db expects.
+    """
+
     val_lst = ["high", "low", "unavailable"]
     while True:
         print("""
@@ -105,7 +170,14 @@ def validate_availability():
 
     return availability
 
-def validate_course():
+def validate_course() -> str:
+    """Ask the user to pick a course until the choice is valid.
+
+    Prompts with `input()` and repeats until the user enters 1, 2 or 3.
+
+    Returns:
+        'appetizer', 'main' or 'dessert', as the db expects.
+    """
     while True:
         answer = input("1. appetizer\n2. main\n3. dessert\n choose between 1-3")
         try:
@@ -123,9 +195,16 @@ def validate_course():
             else:
                 print("number should be between 1-3")
 
-def validate_cuisine():
+def validate_cuisine() -> str:
+    """Ask for the cuisine of the dish until it contains only letters and spaces.
+
+    Prompts with `input()` and repeats until the input is valid.
+
+    Returns:
+        The cuisine exactly as typed (not stripped or lowercased).
+    """
     while True:
-        cuisine = input("please type the cuisine of the dish")
+        cuisine = input("please type the cuisine of the dish").strip().lower()
         if cuisine.replace(" ", "").isalpha():
             return cuisine
         else:
@@ -133,21 +212,24 @@ def validate_cuisine():
 
 
 
-def add_food():
-    """
-    Adds a new food item in the menu
-    Prompts user for input and inserts into database
+def add_food() -> None:
+    """Add a new item to the `menu` table.
+
+    Collects each field through the validators (name, price, category,
+    cuisine, course, diet, gluten/lactose free, availability) using
+    `input()`, then inserts the row.
     """
 
 
         
 
 
-    def get_inputs():
+    def get_inputs()-> tuple:
         """
-        Helper function that is used to handle all the inputs correctly
+        Helper function that is used to handle all the validation logic
+        prompts with `inputs`through the validators 
 
-        Returrns a tuple with the information about the food
+        Returns: a tuple(name, price, category, cuisine, course, special diet, gluten_free, lactose_free, availability) with the columns that will get added to the table `menu` 
         """
 
         name = validate_name()
@@ -165,7 +247,7 @@ def add_food():
             cuisine = validate_cuisine()
 
 
-        return name, price, category, cuisine, course,  special_diet, gluten_free, lactose_free, availability
+        return name, price, category, cuisine, course, special_diet, gluten_free, lactose_free, availability
 
 
     values = get_inputs()
@@ -183,7 +265,19 @@ def add_food():
     
     print(f"{values[0]} added to the menu successfully!")
 
-def import_from_csv():
+def import_from_csv() -> None:
+    """Import menu items and their ingredients from a CSV file.
+
+    Reads `tests/test_ingredients.csv` (path is hardcoded). Each row needs the
+    columns: name, price, category, cuisine, course, special_diet, gluten_free,
+    lactose_free, availability, ingredients (separated by `|`).
+
+    For every row it inserts the item into `menu`, adds any new ingredients
+    to `ingredients`, and links them in `food_ingredients`. Empty cuisine,
+    course and special_diet become None.
+    """
+    # ASSUMPTION: the CSV values are already correct and match the db
+    # constraints (no validation here). Bad rows are not handled yet.   
     with open("tests/test_ingredients.csv", newline='') as csvfile:
         extract_dict = {}
         reader = DictReader(csvfile)
@@ -235,9 +329,10 @@ def import_from_csv():
 
 
 
-def remove_food():
-    """
-    
+def remove_food()-> None:
+    """Delete a menu item chosen by name, along with its ingredient links.
+
+    Repeats until an existing food is found. Shared rows in `ingredients` are kept.
     """
     
     con, cur = get_connection()
@@ -246,6 +341,7 @@ def remove_food():
         if id is None:
             print("Food not found\n\n")
         else:
+            cur.execute("DELETE FROM food_ingredients WHERE food_id = ?", id)
             cur.execute("DELETE FROM menu WHERE id = ?", id)
             con.commit()
             con.close()
@@ -256,7 +352,14 @@ def remove_food():
         
 
 
-def update_food():
+def update_food() -> None:
+    """Edit one or more fields of an existing menu item.
+
+    Asks for a food name with `get_food_by_name()` and repeats until it
+    finds one that exists. Then shows a menu of columns (1-9); the chosen
+    field is validated with its validator and updated in `menu`. Repeats
+    until the user picks 10 to exit, then commits and closes the connection.
+    """
     con, cur = get_connection()
     validators = {
         "name": validate_name,
@@ -321,7 +424,16 @@ def update_food():
             con.close()
             break
 
-def filtered_search():
+def filtered_search()-> None:
+    """Search the menu by one chosen column and print the matches.
+
+    Shows a menu of filters (1-9); 10 exits. Asks for the search value with
+    the matching validator, queries `menu` and prints name, price and
+    category of each result. Repeats until the user exits.
+
+    Price asks for two values (min, max) and searches that range.
+    Gluten free and lactose free always search for 1 (yes).
+    """
     con, cur = get_connection()
     columns = [
         "name",

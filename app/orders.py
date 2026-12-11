@@ -3,7 +3,16 @@ from datetime import *
 ####(price, category, course, comments, quantity)
 class Order:
     count = 0
-    def __init__(self, order_items: dict, is_first: bool, table, altogether= False):
+    def __init__(self, order_items: dict, is_first: bool, table: int, altogether= False) -> None:
+        """Creates an order object with additional info about the order for printing and logging to happen.
+
+        Args:
+            order_items: {name: (price, category, course, comments, quantity)}
+            is_first: True if it is the first order of the table False otherwise.
+            table: the number of the table the order belongs to.
+            altogether: if the order will follow the serve order or everything will be served together.
+        """
+
         Order.count +=1
 
         self.order_items = order_items
@@ -36,7 +45,8 @@ class Order:
 
         
 
-    def print_order(self):
+    def print_order(self) -> None:
+        """Prints the order ticket: header, courses in order (A, M, D), table, number and time"""
         map_course = {
             "appetizer" : "A",
             "main" : "M",
