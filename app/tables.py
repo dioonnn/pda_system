@@ -1,3 +1,6 @@
+from app.orders import *
+
+
 class Table:
     def __init__(self, table_number):
         self.table_number = table_number
@@ -9,15 +12,19 @@ class Table:
     def check_status(self):
         return self.active
 
-    def create_order(self, order:list):
+    def create_order(self, order:dict, altogether=False):
+        is_first = not self.active
         if not self.active:
             self.active = True
-        for item in order:
+        for item, details in order.items():
+            quantity = details[4]
+            price = details[0]
             if item in self.order:
-                self.order[item] += 1
+                self.order[item][0] += quantity
+                self.order[item][1] += price * quantity
             else:
-                self.order[item] = 1
-        return order
+                self.order[item] = [quantity, price * quantity]
+        return Order(order, is_first, self.table_number, altogether)
         
 
 
