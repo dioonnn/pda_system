@@ -7,12 +7,14 @@ class Order:
         """Creates an order object with additional info about the order for printing and logging to happen.
 
         Args:
-            order_items: {name: (price, category, course, comments, quantity)}
+            order_items: {(name, comments): (price, category, course, comments, quantity)}
             is_first: True if it is the first order of the table False otherwise.
             table: the number of the table the order belongs to.
             altogether: if the order will follow the serve order or everything will be served together.
         """
-
+        ### IMPORTANT the key of the dictionary is a complex key, 
+        # a tuple (name, comments) it serves as an id for foods with different comments it get unpacked
+        #only in the print order so that unique name, comment id travels through the whole system 
         Order.count +=1
 
         self.order_items = order_items
@@ -63,7 +65,7 @@ class Order:
 
         for course_list in self.courses:
             for foods in course_list:
-                for name, details in foods.items():
+                for (name, _), details in foods.items(): # unpack the key(name, comment)
                         print(f"{map_course[details[2]]}-> {details[4]} {name.upper()}\n      {details[3]}")
         
 

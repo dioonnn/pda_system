@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDA System</title>
+</head>
+<body>
+    <h1>Tables</h1>
+    {% for t in tables %}
+        <a href="/table/{{ t }}"><button>{{ t }}</button></a>
+    {% endfor %}
+</body>
+</html>

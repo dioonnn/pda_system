@@ -4,6 +4,7 @@
 
 
 from app.orders import *
+from app.database import *
 
 class Table:
     def __init__(self, table_number) -> None:
@@ -37,14 +38,14 @@ class Table:
         is_first = not self.active
         if not self.active:
             self.active = True
-        for item, details in order.items():
+        for (name, _), details in order.items():
             quantity = details[4]
             price = details[0]
-            if item in self.order:
-                self.order[item][0] += quantity
-                self.order[item][1] += price * quantity
+            if name in self.order:
+                self.order[name][0] += quantity
+                self.order[name][1] += price * quantity
             else:
-                self.order[item] = [quantity, price * quantity]
+                self.order[name] = [quantity, price * quantity]
         return Order(order, is_first, self.table_number, altogether)
         
 
@@ -67,7 +68,7 @@ class Table:
         elif action == 2:
             self.active = not self.active
         else:
-            name, quantity = change
+            (name, _), quantity = change
             price = self.order[name][1] / self.order[name][0]
             self.order[name][0] -= quantity
             self.order[name][1] = price * self.order[name][0]
@@ -118,3 +119,21 @@ class MenuItems:
     def __repr__(self) -> str:
         """returns a string representation of the object instead of the memory location"""
         return f"{self.name} - {self.course}--{self.cuisine}  {self.price} \n--> {self.ingredients}\n\n"
+
+
+def load_menu_items():
+    con, cur = get_connection()
+    foods = []
+    cur.execute("SELECT m.* FROM menu as m")
+    items = cur.fetchall()
+    for i in items:
+      
+        cur.execute(f"""SELECT i.name from ingredients as i
+            JOIN food_ingredients as fd ON i.id = fd.ingredient_id
+            WHERE fd.food_id = ?
+        """, (i[0],))
+        ingredients = [row[0] for row in cur.fetchall()]
+        foods.append(MenuItems(i[0], i[1], i[2], i[3], i[4], i[5], i[6], i[7], i[8], i[9], ingredients))
+    con.commit()
+    con.close()
+    return foods

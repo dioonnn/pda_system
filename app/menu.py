@@ -490,8 +490,9 @@ def filtered_search()-> None:
                     else:
                         search_term = validators[column]()
                         cur.execute(f" SELECT * FROM menu WHERE {column} = ?", (search_term,))
-                    
+
                     results = cur.fetchall()
+                
 
                     for row in results:
                         print(f'Name: {row[1]}, Price: {row[2]}, Category: {row[3]}')
@@ -499,6 +500,7 @@ def filtered_search()-> None:
 
             else:
                 print("number should be between 1-10")
+    con.close()
         
 
     

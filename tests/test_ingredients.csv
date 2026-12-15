@@ -1,0 +1,21 @@
+name,price,category,cuisine,course,special_diet,gluten_free,lactose_free,availability,ingredients
+Greek Salad,9.5,food,greek,appetizer,vegeterian,1,0,high,tomatoes|cucumber|red onion|feta cheese|kalamata olives|olive oil|oregano
+Falafel Bites,8.5,food,middle eastern,appetizer,vegan,1,1,high,chickpeas|parsley|cilantro|garlic|cumin|coriander|olive oil
+Crispy Calamari,11.0,food,mediterranean,appetizer,,0,1,low,squid|flour|cornstarch|salt|black pepper|lemon|olive oil
+Beef Carpaccio,13.5,food,italian,appetizer,carnivore,1,1,high,beef tenderloin|salt|black pepper|olive oil
+Margherita Pizza,11.5,food,italian,main,vegeterian,0,0,high,pizza dough|tomato sauce|mozzarella|fresh basil|olive oil
+Gluten-Free Margherita Pizza,12.35,food,italian,main,vegeterian,1,0,high,gluten-free pizza dough|tomato sauce|mozzarella|fresh basil|olive oil
+Grilled Ribeye Steak,24.0,food,american,main,carnivore,1,1,high,ribeye steak|salt|black pepper|butter
+Vegan Buddha Bowl,13.0,food,international,main,vegan,1,1,high,quinoa|chickpeas|avocado|sweet potato|spinach|tahini dressing
+Keto Salmon & Avocado Plate,19.5,food,mediterranean,main,keto,1,1,low,salmon fillet|avocado|olive oil|lemon|asparagus
+Classic Cheeseburger,14.0,food,american,main,,0,0,high,beef patty|burger bun|cheddar cheese|lettuce|tomato|pickles|burger sauce
+Mushroom Risotto,15.5,food,italian,main,vegeterian,1,0,high,arborio rice|mushrooms|vegetable broth|parmesan cheese|white wine|onion|butter
+Spaghetti Carbonara,14.5,food,italian,main,,0,0,unavailable,spaghetti|guanciale|eggs|pecorino romano|black pepper
+Tiramisu,7.5,food,italian,dessert,vegeterian,0,0,high,ladyfingers|mascarpone|eggs|sugar|espresso|cocoa powder
+Vegan Dark Chocolate Mousse,7.0,food,french,dessert,vegan,1,1,high,dark chocolate|aquafaba|maple syrup|vanilla extract|salt
+Keto Berry Cheesecake,8.0,food,american,dessert,keto,1,0,low,cream cheese|almond flour|butter|erythritol|strawberries|blueberries
+Espresso,2.5,drinks,italian,,vegan,1,1,high,espresso coffee beans|water
+Cappuccino,3.8,drinks,italian,,vegeterian,1,0,high,espresso|steamed milk|milk foam
+Oat Milk Latte,4.2,drinks,,,vegan,1,1,high,espresso|oat milk
+Iced Matcha Latte,4.8,drinks,japanese,,vegeterian,1,0,low,matcha green tea powder|milk|ice|simple syrup
+Craft IPA Beer,6.0,drinks,,,,0,1,unavailable,water|malted barley|hops|yeast

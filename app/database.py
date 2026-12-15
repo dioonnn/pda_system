@@ -1,13 +1,32 @@
 import sqlite3
 
 
-def get_connection():
+def get_connection() -> tuple[sqlite3.Connection, sqlite3.Cursor]:
+    """Open the restaurant database and return a connection and a cursor.
+
+    Creates `restaurant.db` if it doesn't exist yet. The caller is
+    responsible for committing and closing the connection.
+
+    Returns:
+        (con, cur): the open connection and a cursor on it.
+    """
+
     con = sqlite3.connect("restaurant.db")
     cur = con.cursor()
     return con, cur
 
 
-def initialize_db():
+def initialize_db() -> None:
+    """Create the database tables if they don't exist yet.
+
+    Creates three tables:
+        menu: one row per food or drink, with CHECK constraints on
+            category, course, special_diet, gluten/lactose flags and availability.
+        ingredients: unique ingredient names.
+        food_ingredients: links foods to ingredients (many-to-many).
+
+    Safe to run repeatedly, because of `IF NOT EXISTS`.
+    """
     con, cur = get_connection()
     cur.execute("""
     CREATE TABLE IF NOT EXISTS menu(

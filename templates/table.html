@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDA System</title>
+</head>
+<body>
+    <h1>Table {{ number }}</h1>
+    {% if table.active %}
+        <a href="/table/{{ number }}/extra"><button>Extra Order</button></a>
+    {% else %}
+        <a href="/table/{{ number }}/new"><button>New Order</button></a>
+    {% endif %}
+</body>
+</html>
