@@ -4,14 +4,6 @@
     <title>PDA System</title>
 </head>
 <body>
-
-    <div id="popup" style="display: none;" >
-        <h3 id="popup-name"></h3>
-        <input type="number" id="popup-quantity" min="1" value="1" >
-        <textarea placeholder="comments" id="popup-comment"></textarea>
-        <button onclick="sendDish()">Add</button>
-    </div>
-
     <h1>table {{number}}</h1>
     {% for row in foods %}
         <div><button onclick="openPopup('{{ row[0]}} ')">{{row[0] }} - {{row[1]}}</button></div>
@@ -19,25 +11,22 @@
 
     <a href="/table/{{ number }}/create"><button>create order</button></a>
     <a href="/table/{{ number }}/new"><button>back</button></a>
+
+    {% if category == "food" %}
+        <a href="/table/{{ number }}/new/food/appetizer"><button>appetizer</button></a>
+        <a href="/table/{{ number }}/new/food/main"><button>main</button></a>
+        <a href="/table/{{ number }}/new/food/dessert"><button>dessert</button></a>
+    {% endif %}
+
+    {% if category == "food" %}
+        <a href="/table/{{ number }}/new/food/cuisine/greek"><button>greek</button></a>
+        <a href="/table/{{ number }}/new/food/cuisine/italian"><button>italian</button></a>
+        <a href="/table/{{ number }}/new/food/cuisine/mediterranean"><button>mediterranean</button></a>
+        <a href="/table/{{ number }}/new/food/cuisine/middle eastern"><button>middle eastern</button></a>
+        <a href="/table/{{ number }}/new/food/cuisine/american"><button>american</button></a>
+    {% endif%}
+    {% include "popup.html" %}
 </body>
-<script>
-    function openPopup(name) {
-        document.getElementById("popup").style.display = "block";
-        document.getElementById("popup-name").textContent = name;
-        document.getElementById("popup-quantity").value = 1;
-        document.getElementById("popup-comment").value = "";
-    }
-    function sendDish() {
-        const name = document.getElementById("popup-name").textContent.trim()
-        const quantity = document.getElementById("popup-quantity").value
-        const comment = document.getElementById("popup-comment").value.trim() 
-        console.log(name, quantity, comment) 
-        fetch("/table/{{ number }}/add", {
-            method: "POST",
-            body: new URLSearchParams({name: name, quantity: quantity, comment: comment})
-        });
-        document.getElementById("popup").style.display = "none"
-    }
-    </script>
+
 
 </html>

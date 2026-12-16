@@ -6,16 +6,97 @@ Beef Carpaccio,13.5,food,italian,appetizer,carnivore,1,1,high,beef tenderloin|sa
 Margherita Pizza,11.5,food,italian,main,vegeterian,0,0,high,pizza dough|tomato sauce|mozzarella|fresh basil|olive oil
 Gluten-Free Margherita Pizza,12.35,food,italian,main,vegeterian,1,0,high,gluten-free pizza dough|tomato sauce|mozzarella|fresh basil|olive oil
 Grilled Ribeye Steak,24.0,food,american,main,carnivore,1,1,high,ribeye steak|salt|black pepper|butter
-Vegan Buddha Bowl,13.0,food,international,main,vegan,1,1,high,quinoa|chickpeas|avocado|sweet potato|spinach|tahini dressing
 Keto Salmon & Avocado Plate,19.5,food,mediterranean,main,keto,1,1,low,salmon fillet|avocado|olive oil|lemon|asparagus
 Classic Cheeseburger,14.0,food,american,main,,0,0,high,beef patty|burger bun|cheddar cheese|lettuce|tomato|pickles|burger sauce
 Mushroom Risotto,15.5,food,italian,main,vegeterian,1,0,high,arborio rice|mushrooms|vegetable broth|parmesan cheese|white wine|onion|butter
 Spaghetti Carbonara,14.5,food,italian,main,,0,0,unavailable,spaghetti|guanciale|eggs|pecorino romano|black pepper
 Tiramisu,7.5,food,italian,dessert,vegeterian,0,0,high,ladyfingers|mascarpone|eggs|sugar|espresso|cocoa powder
-Vegan Dark Chocolate Mousse,7.0,food,french,dessert,vegan,1,1,high,dark chocolate|aquafaba|maple syrup|vanilla extract|salt
 Keto Berry Cheesecake,8.0,food,american,dessert,keto,1,0,low,cream cheese|almond flour|butter|erythritol|strawberries|blueberries
 Espresso,2.5,drinks,italian,,vegan,1,1,high,espresso coffee beans|water
 Cappuccino,3.8,drinks,italian,,vegeterian,1,0,high,espresso|steamed milk|milk foam
-Oat Milk Latte,4.2,drinks,,,vegan,1,1,high,espresso|oat milk
-Iced Matcha Latte,4.8,drinks,japanese,,vegeterian,1,0,low,matcha green tea powder|milk|ice|simple syrup
-Craft IPA Beer,6.0,drinks,,,,0,1,unavailable,water|malted barley|hops|yeast
+Craft IPA Beer,6.0,drinks,american,,vegan,0,1,unavailable,water|malted barley|hops|yeast
+Tzatziki & Pita,7.5,food,greek,appetizer,vegeterian,0,0,high,greek yogurt|cucumber|garlic|dill|olive oil|pita bread
+Spanakopita Triangles,9.0,food,greek,appetizer,vegeterian,0,0,high,phyllo dough|spinach|feta cheese|dill|scallions|olive oil|egg
+Dolmadakia,8.5,food,greek,appetizer,vegan,1,1,high,grape leaves|rice|herbs|lemon juice|olive oil|onion
+Grilled Octopus,16.5,food,greek,main,keto,1,1,low,octopus|olive oil|lemon|oregano|capers|sea salt
+Moussaka,16.0,food,greek,main,,0,0,high,eggplant|potatoes|ground beef|tomato sauce|bechamel sauce|nutmeg
+Souvlaki Chicken Skewers,15.0,food,greek,main,carnivore,1,1,high,chicken breast|olive oil|lemon|oregano|garlic|salt|black pepper
+Lamb Kleftiko,22.5,food,greek,main,carnivore,1,1,low,lamb shoulder|garlic|lemon|oregano|olive oil|potatoes
+Loukoumades,7.0,food,greek,dessert,vegeterian,0,1,high,flour|yeast|warm water|honey|cinnamon|walnuts
+Baklava,7.5,food,greek,dessert,vegeterian,0,0,high,phyllo dough|walnuts|pistachios|butter|honey|cinnamon|cloves
+Greek Yogurt with Honey,6.5,food,greek,dessert,vegeterian,1,0,high,greek yogurt|honey|walnuts|cinnamon
+Freddo Espresso,3.5,drinks,greek,,vegan,1,1,high,espresso|ice|water
+Freddo Cappuccino,4.0,drinks,greek,,vegeterian,1,0,high,espresso|ice|cold milk foam
+Greek Mountain Tea,3.2,drinks,greek,,vegan,1,1,high,sideritis herbs|water|lemon|honey
+Ouzo Spritz,6.5,drinks,greek,,vegan,1,1,low,ouzo|sparkling water|ice|mint
+Bruschetta al Pomodoro,8.0,food,italian,appetizer,vegan,0,1,high,ciabatta bread|tomatoes|garlic|fresh basil|olive oil|balsamic glaze
+Arancini di Riso,9.5,food,italian,appetizer,vegeterian,0,0,high,arborio rice|mozzarella|peas|breadcrumbs|egg|tomato sauce
+Vitello Tonnato,14.0,food,italian,appetizer,keto,1,0,low,veal|tuna|capers|mayonnaise|lemon|olive oil
+Fettuccine Alfredo,14.5,food,italian,main,vegeterian,0,0,high,fettuccine|butter|parmesan cheese|cream|black pepper
+Lasagna alla Bolognese,16.0,food,italian,main,,0,0,high,lasagna sheets|beef ragu|bechamel sauce|parmesan cheese|mozzarella|onion|carrot
+Diavola Pizza,13.0,food,italian,main,,0,0,high,pizza dough|tomato sauce|mozzarella|spicy salami|chili oil|oregano
+Quattro Formaggi Pizza,13.5,food,italian,main,vegeterian,0,0,high,pizza dough|mozzarella|gorgonzola|parmesan cheese|fontina
+Panna Cotta,7.0,food,italian,dessert,vegeterian,1,0,high,heavy cream|sugar|vanilla bean|gelatin|berry coulis
+Cannoli Siciliani,7.5,food,italian,dessert,vegeterian,0,0,low,pastry shell|ricotta cheese|powdered sugar|chocolate chips|candied orange peel
+Gelato Stracciatella,5.5,food,italian,dessert,vegeterian,1,0,high,milk|cream|sugar|dark chocolate shavings
+Americano Coffee,3.0,drinks,italian,,vegan,1,1,high,espresso|hot water
+Aperol Spritz,8.5,drinks,italian,,vegan,1,1,high,aperol|prosecco|sparkling water|orange slice|ice
+Hummus & Crudites,8.0,food,middle eastern,appetizer,vegan,1,1,high,chickpeas|tahini|lemon juice|garlic|olive oil|carrots|cucumber
+Baba Ganoush,8.5,food,middle eastern,appetizer,vegan,1,1,high,eggplant|tahini|lemon juice|garlic|pomegranate seeds|olive oil
+Muhammara Dip,9.0,food,middle eastern,appetizer,vegan,1,1,high,roasted red peppers|walnuts|tahini|pomegranate molasses|cumin|olive oil
+Tabbouleh Salad,8.5,food,middle eastern,appetizer,vegan,0,1,high,bulgur wheat|parsley|tomatoes|mint|lemon juice|olive oil
+Chicken Shawarma Plate,15.5,food,middle eastern,main,carnivore,1,1,high,chicken thigh|garlic|cumin|turmeric|cardamom|lemon|olive oil
+Lamb Kofta Kebab,17.0,food,middle eastern,main,carnivore,1,1,high,ground lamb|onion|parsley|cumin|coriander|garlic|mint
+Beef Kibbeh,14.5,food,middle eastern,main,,0,1,low,bulgur wheat|ground beef|pine nuts|onion|allspice|cinnamon
+Sabich Pita,12.5,food,middle eastern,main,vegeterian,0,0,high,pita bread|fried eggplant|hard-boiled egg|hummus|tahini|pickled mango|parsley
+Vegan Fattoush Bowl,11.5,food,middle eastern,main,vegan,0,1,high,romaine lettuce|tomatoes|cucumber|radishes|sumac|toasted pita|olive oil
+Knafeh Pastry,8.5,food,middle eastern,dessert,vegeterian,0,0,low,kataifi pastry|sweet cheese|sugar syrup|pistachios|orange blossom water
+Mahalabia Pudding,6.5,food,middle eastern,dessert,vegeterian,1,0,high,milk|cornstarch|sugar|rosewater|pistachios|coconut flakes
+Pistachio Halva Bites,6.0,food,middle eastern,dessert,vegan,1,1,high,sesame tahini|sugar|pistachios|cardamom
+Mint Lemonade,4.5,drinks,middle eastern,,vegan,1,1,high,lemon juice|fresh mint|water|sugar|ice
+Turkish Coffee,3.5,drinks,middle eastern,,vegan,1,1,high,finely ground coffee|water|cardamom
+Hibiscus Iced Tea,4.0,drinks,middle eastern,,vegan,1,1,high,dried hibiscus petals|water|ginger|lemon|honey
+Buffalo Chicken Wings,12.0,food,american,appetizer,keto,1,1,high,chicken wings|hot sauce|butter|garlic powder|celery|blue cheese dressing
+Loaded Nachos,11.5,food,american,appetizer,vegeterian,1,0,high,corn tortilla chips|cheddar cheese|jalapenos|black beans|sour cream|salsa|cilantro
+Crispy Mozzarella Sticks,9.5,food,american,appetizer,vegeterian,0,0,high,mozzarella cheese|breadcrumbs|egg|marinara sauce|italian seasoning
+BBQ Pulled Pork Sandwich,14.5,food,american,main,,0,0,high,pulled pork|brioche bun|bbq sauce|coleslaw|pickles
+Grilled Salmon & Asparagus,20.0,food,american,main,keto,1,1,high,salmon fillet|asparagus|lemon|garlic|butter|olive oil
+Bacon Cheeseburger,15.5,food,american,main,,0,0,high,beef patty|bacon|cheddar cheese|brioche bun|lettuce|tomato|onion
+Vegan Black Bean Burger,13.5,food,american,main,vegan,0,1,high,black beans|oats|bell pepper|onion|cumin|burger bun|avocado
+Cobb Salad,13.0,food,american,main,keto,1,0,high,romaine lettuce|grilled chicken|bacon|hard-boiled egg|avocado|blue cheese|tomatoes
+Classic Apple Pie,7.5,food,american,dessert,vegeterian,0,1,high,apples|pie crust|cinnamon|nutmeg|sugar|butter
+Chocolate Fudge Brownie,7.0,food,american,dessert,vegeterian,0,0,high,dark chocolate|butter|sugar|eggs|flour|cocoa powder|vanilla extract
+Vanilla Milkshake,5.5,drinks,american,,vegeterian,1,0,high,vanilla ice cream|milk|whipped cream|vanilla extract
+Iced Cold Brew,4.0,drinks,american,,vegan,1,1,high,coarse coffee grounds|cold water|ice
+Mezze Platter,14.0,food,mediterranean,appetizer,vegeterian,0,0,high,hummus|tzatziki|feta cheese|olives|roasted peppers|pita bread
+Patatas Bravas,8.5,food,mediterranean,appetizer,vegan,1,1,high,potatoes|smoky tomato sauce|garlic|olive oil|paprika|parsley
+Stuffed Zucchini Blossoms,10.5,food,mediterranean,appetizer,vegeterian,0,0,low,zucchini blossoms|ricotta cheese|herbs|olive oil|lemon
+Mediterranean Sea Bass,21.5,food,mediterranean,main,keto,1,1,high,sea bass fillet|cherry tomatoes|capers|olives|olive oil|lemon|thyme
+Seafood Paella,23.0,food,mediterranean,main,keto,1,1,low,bomba rice|shrimp|mussels|calamari|saffron|bell pepper|garlic
+Lemon Herb Roast Chicken,17.5,food,mediterranean,main,keto,1,1,high,chicken quarters|lemon|rosemary|thyme|garlic|olive oil
+Ratatouille Tian,14.0,food,mediterranean,main,vegan,1,1,high,eggplant|zucchini|tomatoes|yellow squash|herbs de provence|olive oil
+Shakshuka Skillet,13.5,food,mediterranean,main,vegeterian,1,1,high,eggs|tomato sauce|bell peppers|onion|garlic|cumin|paprika
+Greek Lentil Soup,8.5,food,greek,appetizer,vegan,1,1,high,brown lentils|carrots|celery|onion|tomato paste|olive oil|bay leaf
+Saganaki Fried Cheese,9.5,food,greek,appetizer,vegeterian,0,0,high,kefalograviera cheese|flour|lemon|olive oil|oregano
+Pastitsio Baked Pasta,15.5,food,greek,main,,0,0,high,tubular pasta|ground beef|tomato sauce|bechamel sauce|parmesan cheese|cinnamon
+Grilled Swordfish Steak,22.0,food,greek,main,keto,1,1,low,swordfish steak|olive oil|lemon|garlic|capers|oregano
+Galaktoboureko,7.5,food,greek,dessert,vegeterian,0,0,high,semolina custard|phyllo dough|butter|lemon syrup|cinnamon
+Penne all Arrabbiata,13.0,food,italian,main,vegan,0,1,high,penne pasta|tomato sauce|garlic|red chili flakes|parsley|olive oil
+Gnocchi al Pesto,14.0,food,italian,main,vegeterian,0,0,low,potato gnocchi|basil pesto|parmesan cheese|pine nuts|garlic|olive oil
+Caprese Salad,10.0,food,italian,appetizer,vegeterian,1,0,high,fresh mozzarella|tomatoes|fresh basil|olive oil|balsamic vinegar
+Minestrone Soup,8.5,food,italian,appetizer,vegan,1,1,high,cannellini beans|carrots|celery|zucchini|tomatoes|vegetable broth|olive oil
+Ossobuco alla Milanese,25.0,food,italian,main,keto,1,1,low,veal shanks|white wine|beef broth|onion|carrot|celery|gremolata
+Focaccia alle Olive,7.5,food,italian,appetizer,vegan,0,1,high,flour|water|yeast|kalamata olives|rosemary|olive oil|sea salt
+Grilled Halloumi Salad,11.0,food,mediterranean,appetizer,vegeterian,1,0,high,halloumi cheese|mixed greens|cherry tomatoes|cucumber|olive oil|mint
+Falafel Wrap,11.5,food,middle eastern,main,vegan,0,1,high,falafel|flatbread|hummus|pickled turnips|lettuce|tahini
+Lamb Tagine,21.0,food,middle eastern,main,,0,1,low,lamb stew meat|apricots|almonds|cumin|cinnamon|ginger|chickpeas
+Zaatar Flatbread,7.0,food,middle eastern,appetizer,vegan,0,1,high,flatbread|zaatar spice blend|olive oil|sesame seeds
+Beef Brisket Sandwich,16.0,food,american,main,,0,0,high,smoked beef brisket|brioche bun|pickles|onion|bbq sauce
+Mac and Cheese,12.5,food,american,main,vegeterian,0,0,high,elbow macaroni|cheddar cheese|gruyere|milk|butter|breadcrumbs
+Clam Chowder,10.5,food,american,appetizer,,0,0,low,clams|potatoes|celery|onion|bacon|cream|thyme
+Key Lime Pie,7.5,food,american,dessert,vegeterian,0,0,high,key lime juice|sweetened condensed milk|egg yolks|graham cracker crust
+Peach Cobbler,7.5,food,american,dessert,vegeterian,0,0,high,peaches|flour|sugar|butter|cinnamon|vanilla extract
+Roasted Garlic Houmous,8.0,food,middle eastern,appetizer,vegan,1,1,high,chickpeas|roasted garlic|tahini|lemon juice|olive oil|paprika
+Grilled Mediterranean Prawns,18.5,food,mediterranean,main,keto,1,1,low,prawns|garlic|lemon|parsley|olive oil|chili flakes
+Spiced Chickpea Stew,12.5,food,mediterranean,main,vegan,1,1,high,chickpeas|spinach|tomatoes|onion|garlic|cumin|smoked paprika
+Classic Caesar Salad,10.5,food,american,appetizer,vegeterian,0,0,high,romaine lettuce|croutons|parmesan cheese|caesar dressing|lemon|black pepper

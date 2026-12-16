@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>PDA System</title>
+</head>
+<body>
+    <h1>table {{number}}</h1>
+    <h2>{{ course }}</h2>
+    {% for item in foods %}
+        <div><button onclick="openPopup('{{ item.name }}')">{{item.name }} - {{ item.price }}</button></div>
+    {% endfor %}
+    {% include "popup.html"%}
+
+    <a href="/table/{{ number }}/create"><button>create order</button></a>
+    <a href="/table/{{ number }}/new/food"><button>back</button></a>
+
+        <a href="/table/{{ number }}/new/food/{{ course }}/greek"><button>greek</button></a>
+        <a href="/table/{{ number }}/new/food/{{ course }}/italian"><button>italian</button></a>
+        <a href="/table/{{ number }}/new/food/{{ course }}/mediterranean"><button>mediterranean</button></a>
+        <a href="/table/{{ number }}/new/food/{{ corurse }}/middle eastern"><button>middle eastern</button></a>
+        <a href="/table/{{ number }}/new/food/{{ course }}/american"><button>american</button></a>
+
+</body>
+
+</html>

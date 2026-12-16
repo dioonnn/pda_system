@@ -34,7 +34,7 @@ def items(category):
 @app.route("/table/<int:number>/new/<category>")
 def show_category(number, category):
     foods =items(category)
-    return render_template("show_category.html", number=number, foods=foods)
+    return render_template("show_category.html", number=number, foods=foods, category=category)
 
 @app.route("/table/<int:number>/add", methods=["POST"])
 def add_food(number):
@@ -61,3 +61,19 @@ def create(number):
     ticket.print_order()
     drafts[number] = {}
     return redirect(f"/table/{number}")
+
+@app.route("/table/<int:number>/new/food/<course>")
+def show_course(number, course):
+    course_foods = [item for item in menu.values() if item.category == "food" and item.course == course ]
+    return render_template("show_course.html", number=number, foods=course_foods, course = course)
+
+
+@app.route("/table/<int:number>/new/food/cuisine/<cuisine>")
+def show_cuisine(number, cuisine):
+    cuisine_foods = [item for item in menu.values() if item.category == "food" and item.cuisine == cuisine]
+    return render_template("show_cuisine.html", number=number, foods=cuisine_foods, cuisine=cuisine)
+
+@app.route("/table/<int:number>/new/food/<course>/<cuisine>")
+def show_course_cuisine(number, course, cuisine):
+    course_cuisine_foods = [item for item in menu.values() if item.category == "food" and item.course == course and item.cuisine == cuisine]
+    return render_template("show_cuisine.html", number=number, foods=course_cuisine_foods, cuisine=cuisine, course=course)

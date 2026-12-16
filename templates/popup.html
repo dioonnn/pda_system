@@ -1,0 +1,26 @@
+    <div id="popup" style="display: none;" >
+        <h3 id="popup-name"></h3>
+        <input type="number" id="popup-quantity" min="1" value="1" >
+        <textarea placeholder="comments" id="popup-comment"></textarea>
+        <button onclick="sendDish()">Add</button>
+    </div>
+
+    <script>
+    function openPopup(name) {
+        document.getElementById("popup").style.display = "block";
+        document.getElementById("popup-name").textContent = name;
+        document.getElementById("popup-quantity").value = 1;
+        document.getElementById("popup-comment").value = "";
+    }
+    function sendDish() {
+        const name = document.getElementById("popup-name").textContent.trim()
+        const quantity = document.getElementById("popup-quantity").value
+        const comment = document.getElementById("popup-comment").value.trim() 
+        console.log(name, quantity, comment) 
+        fetch("/table/{{ number }}/add", {
+            method: "POST",
+            body: new URLSearchParams({name: name, quantity: quantity, comment: comment})
+        });
+        document.getElementById("popup").style.display = "none"
+    }
+    </script>
