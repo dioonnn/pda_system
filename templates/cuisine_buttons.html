@@ -1,0 +1,13 @@
+    {% if course %}
+        <a href="/table/{{ number }}/new/food/{{ course }}/greek"><button>greek</button></a>
+        <a href="/table/{{ number }}/new/food/{{ course }}/italian"><button>italian</button></a>
+        <a href="/table/{{ number }}/new/food/{{ course }}/mediterranean"><button>mediterranean</button></a>
+        <a href="/table/{{ number }}/new/food/{{ course }}/middle eastern"><button>middle eastern</button></a>
+        <a href="/table/{{ number }}/new/food/{{ course }}/american"><button>american</button></a>
+    {% else %}
+        <a href="/table/{{ number }}/new/food/cuisine/greek"><button>greek</button></a>
+        <a href="/table/{{ number }}/new/food/cuisine/italian"><button>italian</button></a>
+        <a href="/table/{{ number }}/new/food/cuisine/mediterranean"><button>mediterranean</button></a>
+        <a href="/table/{{ number }}/new/food/cuisine/middle eastern"><button>middle eastern</button></a>
+        <a href="/table/{{ number }}/new/food/cuisine/american"><button>american</button></a>
+{% endif%}

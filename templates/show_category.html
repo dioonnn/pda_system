@@ -13,18 +13,9 @@
     <a href="/table/{{ number }}/new"><button>back</button></a>
 
     {% if category == "food" %}
-        <a href="/table/{{ number }}/new/food/appetizer"><button>appetizer</button></a>
-        <a href="/table/{{ number }}/new/food/main"><button>main</button></a>
-        <a href="/table/{{ number }}/new/food/dessert"><button>dessert</button></a>
-    {% endif %}
-
-    {% if category == "food" %}
-        <a href="/table/{{ number }}/new/food/cuisine/greek"><button>greek</button></a>
-        <a href="/table/{{ number }}/new/food/cuisine/italian"><button>italian</button></a>
-        <a href="/table/{{ number }}/new/food/cuisine/mediterranean"><button>mediterranean</button></a>
-        <a href="/table/{{ number }}/new/food/cuisine/middle eastern"><button>middle eastern</button></a>
-        <a href="/table/{{ number }}/new/food/cuisine/american"><button>american</button></a>
-        {% include "show_diet_buttons.html" %}
+        {% include "course_buttons.html" %}
+        {% include "cuisine_buttons.html" %}
+        {% include "diet_buttons.html" %}
     {% endif%}
     {% include "popup.html"%}
 </body>

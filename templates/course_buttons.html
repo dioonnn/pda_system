@@ -1,0 +1,10 @@
+
+{% if cuisine %}
+        <a href="/table/{{ number }}/new/food/appetizer/{{ cuisine }}"><button>appetizer</button></a>
+        <a href="/table/{{ number }}/new/food/main/{{ cuisine}}"><button>main</button></a>
+        <a href="/table/{{ number }}/new/food/dessert/{{ cuisine }}"><button>dessert</button></a>
+{% else %}
+        <a href="/table/{{ number }}/new/food/appetizer"><button>appetizer</button></a>
+        <a href="/table/{{ number }}/new/food/main"><button>main</button></a>
+        <a href="/table/{{ number }}/new/food/dessert"><button>dessert</button></a>
+{% endif%}

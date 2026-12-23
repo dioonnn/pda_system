@@ -14,13 +14,9 @@
     <a href="/table/{{ number }}/create"><button>create order</button></a>
     <a href="/table/{{ number }}/new/food"><button>back</button></a>
 
-    <a href="/table/{{ number }}/new/food/{{ course }}/greek"><button>greek</button></a>
-    <a href="/table/{{ number }}/new/food/{{ course }}/italian"><button>italian</button></a>
-    <a href="/table/{{ number }}/new/food/{{ course }}/mediterranean"><button>mediterranean</button></a>
-    <a href="/table/{{ number }}/new/food/{{ corurse }}/middle eastern"><button>middle eastern</button></a>
-    <a href="/table/{{ number }}/new/food/{{ course }}/american"><button>american</button></a>
-    
-    {% include "show_diet_buttons.html" %}
+
+    {% include "course_buttons.html" %}
+    {% include "cuisine_buttons.html" %}
     
     {% include "popup.html"%}
 </body>

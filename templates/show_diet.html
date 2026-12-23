@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>PDA System</title>
+</head>
+<body>
+    <h1>table {{ number }}</h1>
+    <h2>{{ diet }}</h2>
+    {% for item in foods.values() %}
+        <div><button onclick='openPopup({{ item.__dict__ | tojson}})'>{{item.name }} - {{ item.price }}</button></div>
+    {% endfor %}
+
+    <a href="/table/{{ number }}/create"><button>create order</button></a>
+    <a href="/table/{{ number }}/new/food"><button>back</button></a>
+    {% include "diet_buttons.html" %}
+    {% include "popup.html" %}
+</body>

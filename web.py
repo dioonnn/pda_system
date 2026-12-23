@@ -28,7 +28,7 @@ def new_order(number):
 
 @app.route("/table/<int:number>/new/<category>")
 def show_category(number, category):
-    foods = {item.name: item for item in menu.values() if item.category == "food"}
+    foods = {item.name: item for item in menu.values() if item.category == category}
     return render_template("show_category.html", number=number, foods=foods, category=category)
 
 @app.route("/table/<int:number>/add", methods=["POST"])
@@ -88,4 +88,4 @@ def show_diet(number, diet):
         foods = {i.name: i  for i in menu.values() if i.category == "food" and i.special_diet == "vegeterian"}
     elif diet == "carnivore":
         foods = {i.name: i for i in menu.values() if i.category == "food" and i.special_diet == "carnivore"}
-    return render_template("show_cuisine.html", number=number, foods=foods, diet=diet)
+    return render_template("show_diet.html", number=number, foods=foods, diet=diet)
