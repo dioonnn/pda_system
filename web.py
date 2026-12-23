@@ -24,17 +24,12 @@ def new_order(number):
     table = tables[number]
     return render_template("new_order.html", number=number, table=table)
 
-def items(category):
-    con, cur = get_connection()
-    cur.execute("SELECT name, price, course FROM menu WHERE category = ?", (category,))
-    rows = cur.fetchall()
-    con.close()
-    return rows
+
 
 @app.route("/table/<int:number>/new/<category>")
 def show_category(number, category):
-    foods =items(category)
-    return render_template("show_category.html", number=number, foods=foods)
+    foods = {item.name: item for item in menu.values() if item.category == "food"}
+    return render_template("show_category.html", number=number, foods=foods, category=category)
 
 @app.route("/table/<int:number>/add", methods=["POST"])
 def add_food(number):
@@ -61,3 +56,36 @@ def create(number):
     ticket.print_order()
     drafts[number] = {}
     return redirect(f"/table/{number}")
+
+@app.route("/table/<int:number>/new/food/<course>")
+def show_course(number, course):
+    course_foods = {item.name: item for item in menu.values() if item.category == "food" and item.course == course}
+    return render_template("show_course.html", number=number, foods=course_foods, course = course)
+
+
+@app.route("/table/<int:number>/new/food/cuisine/<cuisine>")
+def show_cuisine(number, cuisine):
+    cuisine_foods = {item.name: item for item in menu.values() if item.category == "food" and item.cuisine == cuisine }
+    return render_template("show_cuisine.html", number=number, foods=cuisine_foods, cuisine=cuisine)
+
+@app.route("/table/<int:number>/new/food/<course>/<cuisine>")
+def show_course_cuisine(number, course, cuisine):
+    course_cuisine_foods = {item.name: item for item in menu.values() if item.category == "food" and item.cuisine == cuisine and item.course == course}
+    return render_template("show_cuisine.html", number=number, foods=course_cuisine_foods, cuisine=cuisine, course=course)
+
+
+@app.route("/table/<int:number>/new/food/diet/<diet>")
+def show_diet(number, diet):
+    if diet == "gluten_free":
+        foods = {i.name: i  for i in menu.values() if i.category == "food" and i.gluten_free == 1}
+    elif diet == "lactose_free":
+        foods = {i.name: i for i in menu.values() if i.category == "food" and i.lactose_free == 1}
+    elif diet == "keto":
+        foods = {i.name: i for i in menu.values() if i.category == "food" and i.special_diet == "keto"}
+    elif diet == "vegan": 
+        foods = {i.name:i for i in menu.values() if i.category == "food" and i.special_diet == "vegan"}
+    elif diet == "vegeterian": 
+        foods = {i.name: i  for i in menu.values() if i.category == "food" and i.special_diet == "vegeterian"}
+    elif diet == "carnivore":
+        foods = {i.name: i for i in menu.values() if i.category == "food" and i.special_diet == "carnivore"}
+    return render_template("show_cuisine.html", number=number, foods=foods, diet=diet)

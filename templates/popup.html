@@ -1,0 +1,50 @@
+    <div id="popup" style="display: none;" >
+        <h3 id="popup-name"></h3>
+        <input type="number" id="popup-quantity" min="1" value="1" >
+        <textarea placeholder="comments" id="popup-comment"></textarea>
+        <button onclick="sendDish()">Add</button>
+        <button onclick="toggleDetails()">Details</button>
+        <div id="popup-details" style="display: none; white-space: pre-line;" ></div>
+
+    </div>
+
+    <script>
+    function openPopup(dish) {
+        document.getElementById("popup").style.display = "block";
+        document.getElementById("popup-name").textContent = dish.name;
+        document.getElementById("popup-quantity").value = 1;
+        document.getElementById("popup-comment").value = ""
+
+        const gluten = dish.gluten_free ? "yes" : "no";
+        const diet = dish.special_diet || "none";
+        const lactose = dish.lactose_free ? "yes" : "no";
+        const availability = dish.availability
+
+        document.getElementById("popup-details").textContent = "ingredients:" + dish.ingredients.join(", ") + "\n" + 
+        "gluten free: " + gluten + "\n" + 
+        "lactose free: " + lactose + "\n" + 
+        "availability: " + availability
+
+
+    }
+    function sendDish() {
+        const name = document.getElementById("popup-name").textContent.trim()
+        const quantity = document.getElementById("popup-quantity").value
+        const comment = document.getElementById("popup-comment").value.trim() 
+        console.log(name, quantity, comment) 
+        fetch("/table/{{ number }}/add", {
+            method: "POST",
+            body: new URLSearchParams({name: name, quantity: quantity, comment: comment})
+        });
+        document.getElementById("popup").style.display = "none"
+    }
+
+    function toggleDetails(){
+        const details = document.getElementById("popup-details");
+        if (details.style.display == "block") {
+            details.style.display = "none";
+        } else {
+            details.style.display = "block";
+        }
+    }
+    </script>

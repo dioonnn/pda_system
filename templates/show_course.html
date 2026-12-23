@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>PDA System</title>
+</head>
+<body>
+    <h1>table {{number}}</h1>
+    <h2>{{ course }}</h2>
+    {% for item in foods.values() %}
+        <div><button onclick='openPopup({{ item.__dict__ | tojson}})'>{{item.name }} - {{ item.price }}</button></div>
+    {% endfor %}
+
+
+    <a href="/table/{{ number }}/create"><button>create order</button></a>
+    <a href="/table/{{ number }}/new/food"><button>back</button></a>
+
+    <a href="/table/{{ number }}/new/food/{{ course }}/greek"><button>greek</button></a>
+    <a href="/table/{{ number }}/new/food/{{ course }}/italian"><button>italian</button></a>
+    <a href="/table/{{ number }}/new/food/{{ course }}/mediterranean"><button>mediterranean</button></a>
+    <a href="/table/{{ number }}/new/food/{{ corurse }}/middle eastern"><button>middle eastern</button></a>
+    <a href="/table/{{ number }}/new/food/{{ course }}/american"><button>american</button></a>
+    
+    {% include "show_diet_buttons.html" %}
+    
+    {% include "popup.html"%}
+</body>
+
+</html>
